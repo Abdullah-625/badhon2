@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#c62828">
+<title>রক্তদাতা তালিকা</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🩸 রক্তদাতা</h1>
+  <div class="hdr">
+    <span id="fresh" class="fresh"></span>
+    <button id="refresh" type="button" class="icon" aria-label="রিফ্রেশ">↻</button>
+    <button id="install" type="button" class="installbtn" hidden>📲 ইনস্টল</button>
+  </div>
+</header>
+
+<main>
+  <div id="cfgErr" class="notice err" hidden>config.js ফাইলে API_URL বসানো হয়নি।</div>
+
+  <!-- খুঁজুন -->
+  <section id="tab-search">
+    <div class="chips" id="sChips"></div>
+    <input id="q" type="search" inputmode="search" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="নাম বা নম্বর (বাংলা/English)">
+    <label class="toggle"><input type="checkbox" id="incSurvey"> <span>সার্ভের বাকিদেরও দেখান <small>(যারা এখনো রক্ত দেননি)</small></span></label>
+    <div id="results"></div>
+  </section>
+
+  <!-- এন্ট্রি -->
+  <section id="tab-entry" hidden>
+    <div id="calledBanner" class="banner" hidden></div>
+    <form id="entryForm" autocomplete="off" novalidate>
+      <label for="f_name">ডোনারের নাম (বাংলা বা English)</label>
+      <div class="ac">
+        <input id="f_name" type="text" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="নাম">
+        <ul id="sugg" class="sugg" role="listbox" hidden></ul>
+      </div>
+      <div id="selInfo" class="selinfo" hidden></div>
+
+      <label for="f_phone">ফোন নম্বর</label>
+      <div class="ac">
+        <input id="f_phone" type="tel" inputmode="numeric" autocomplete="off" placeholder="01XXXXXXXXX">
+        <ul id="phoneSugg" class="sugg" role="listbox" hidden></ul>
+      </div>
+
+      <label>রক্তের গ্রুপ</label>
+      <div class="chips" id="eChips"></div>
+
+      <details id="more">
+        <summary id="moreSum">অনুষদ · লেভেল · রুম</summary>
+        <label for="f_fac">অনুষদ / ইনস্টিটিউট</label>
+        <select id="f_fac"></select>
+        <label for="f_level">লেভেল ও সেমিস্টার</label>
+        <select id="f_level"></select>
+        <label>রুম নং</label>
+        <div class="roomrow">
+          <div class="blocks" id="blocks"></div>
+          <input id="f_room" type="text" inputmode="numeric" list="roomList" autocomplete="off" placeholder="যেমন 353">
+          <datalist id="roomList"></datalist>
+        </div>
+        <div id="roomWarn" class="warn" hidden>এই নম্বরের রুম হলের তালিকায় নেই। ঠিক থাকলে এভাবেই রাখুন।</div>
+      </details>
+
+      <label for="f_purpose">রক্তদানের কারণ</label>
+      <select id="f_purpose"></select>
+      <input id="f_purpose_other" type="text" placeholder="কারণ লিখুন" hidden>
+
+      <div id="refWrap"><label for="f_ref">রেফারেন্স (মন্তব্য)</label><select id="f_ref"></select></div>
+      <div id="hallWrap" hidden><label for="f_hall">কোন হলের গ্রুপে পাঠাবেন</label><select id="f_hall"></select></div>
+
+      <label for="f_mgr">ম্যানেজ <small>(যে কল দিয়ে ডোনার ঠিক করেছে)</small></label>
+      <div class="ac">
+        <input id="f_mgr" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="কর্মী বাছুন">
+        <ul id="mgrSugg" class="sugg" role="listbox" hidden></ul>
+      </div>
+      <label class="toggle"><input type="checkbox" id="sameMed" checked> <span>মাধ্যমও একই ব্যক্তি <small>(যে ডোনারকে নিয়ে গেছে)</small></span></label>
+      <div id="medWrap" hidden>
+        <label for="f_med">মাধ্যম <small>(যে ডোনারকে নিয়ে গেছে)</small></label>
+        <div class="ac">
+          <input id="f_med" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="কর্মী বাছুন">
+          <ul id="medSugg" class="sugg" role="listbox" hidden></ul>
+        </div>
+      </div>
+
+      <div class="datebox">তারিখ: <b id="dateLabel">আজ</b> <button type="button" id="dateToggle" class="link">বদলান</button>
+        <input type="date" id="f_date" hidden>
+      </div>
+
+      <button class="primary" id="saveBtn" type="submit">সেভ করুন</button>
+    </form>
+    <div id="notice" aria-live="polite"></div>
+    <div id="done" hidden></div>
+  </section>
+</main>
+
+<nav>
+  <button type="button" id="navSearch" class="on">🔍 খুঁজুন</button>
+  <button type="button" id="navEntry">✍️ এন্ট্রি<i id="dot" class="dot" hidden></i></button>
+</nav>
+
+<div id="pinModal" class="modal" hidden>
+  <div class="box">
+    <div class="title">কর্মী PIN দিন</div>
+    <div class="sub">একবার দিলে এই ফোনে মনে থাকবে।</div>
+    <input id="pinIn" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN">
+    <div id="pinErr" class="warn"></div>
+    <div class="dbtns"><button type="button" id="pinCancel" class="btn ghost">বাতিল</button><button type="button" id="pinOk" class="btn call">ঠিক আছে</button></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
