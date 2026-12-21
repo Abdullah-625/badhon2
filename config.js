@@ -38,7 +38,7 @@ window.APP_CONFIG = {
   // link: গ্রুপের লিংক। ফোনে কাজ না করলে গ্রুপের Invite link (https://m.me/j/…) চেষ্টা করুন।
   // appLink: Messenger অ্যাপ সরাসরি খোলার লিংক (সাধারণত বদলানো লাগে না)
   HALLS: [
-    { name: 'মাওলানা ভাসানী হল', link: 'https://m.messenger.com/t/1094651846968542', appLink: 'fb-messenger://' },
+    { name: 'মাওলানা ভাসানী হল', link: 'https://m.messenger.com/t/1094651846968542', appLink: 'https://m.me/j/1F-qQgK-iJwKJcrl/?send_source=gc%3Acopy_invite_link_t' },
   ],
 
   // Messenger-এ যে মেসেজ যাবে। ব্যবহারযোগ্য:
