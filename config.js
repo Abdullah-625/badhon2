@@ -31,7 +31,7 @@ window.APP_CONFIG = {
   DEFAULT_PURPOSE: 'অপারেশন',
 
   // "ডোনার নিজে" বাছলে মেসেজ/শীটে যা লেখা হবে
-  SELF_MANAGER: 'ডোনার নিজে',
+  SELF_MANAGER: 'নিজ',
   SELF_MEDIUM: 'নিজ',
 
   // Messenger গ্রুপ। একাধিক হল দিলে এন্ট্রিতে বাছাইয়ের ঘর আসবে।
